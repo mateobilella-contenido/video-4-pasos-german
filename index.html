@@ -79,6 +79,9 @@ svg text:not([fill]):not([fill] *){fill:var(--chalk)}
   #slide h1{text-wrap:balance}
   .help{display:none}
 }
+.app{white-space:nowrap}
+.app img{height:1.4em;width:1.4em;padding:.12em;margin:-.1em .3em -.1em 0;vertical-align:-.32em;background:#fff;border-radius:.26em;object-fit:contain}
+h1 .app img{height:.86em;width:.86em;padding:.1em;margin:0 .18em 0 0;vertical-align:-.08em;border-radius:.2em}
 </style>
 </head>
 <body>
@@ -98,6 +101,10 @@ svg text:not([fill]):not([fill] *){fill:var(--chalk)}
 <div id="notes"><h3>Notas de orador</h3><div id="notesBody"></div></div>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
+/* logos de apps: se agregan solos al lado del nombre en los textos */
+const LOGOS={Claude:'claude.svg',ChatGPT:'chatgpt.svg',Higgsfield:'higgsfield.png',Canva:'canva.svg',Shopify:'shopify.svg',Impultienda:'impultienda.png',Instagram:'instagram.svg',Facebook:'facebook.svg',Meta:'meta.svg'};
+const conLogos=t=>t.replace(/\b(Claude|ChatGPT|Higgsfield|Canva|Shopify|Impultienda|Instagram|Facebook|Meta)\b/g,n=>`<span class="app"><img src="img/logos/${LOGOS[n]}" alt="">${n}</span>`);
+const LG=(n,x,y,s)=>`<g transform="translate(${x},${y})"><rect width="${s}" height="${s}" rx="${s*.24}" fill="#fff"/><image href="img/logos/${LOGOS[n]}" x="${s*.13}" y="${s*.13}" width="${s*.74}" height="${s*.74}"/></g>`;
 const CTA='Comentá la palabra CLASE y te la mando al privado.';
 /* avatar profe (mismo personaje de las otras presentaciones) */
 function AV(pose){const skin='#F2C8A0',shirt='#A9D18E',pants='#2b3444',hair='#3a2f26';
@@ -137,14 +144,14 @@ p1:`<svg viewBox="0 0 580 480" class="svgrow" role="img" aria-label="Buscar y mo
 
 p2:`<svg viewBox="0 0 580 480" class="svgrow" role="img" aria-label="Crear el producto con IA">
  <g filter="url(#ch)">
-  <rect x="300" y="90" width="210" height="150" rx="12" ${S}/><line ${S} x1="300" y1="124" x2="510" y2="124"/><circle cx="320" cy="107" r="5" ${SL}/>
+  <rect x="300" y="90" width="210" height="150" rx="12" ${S}/><line ${S} x1="300" y1="124" x2="510" y2="124"/>
   <text class="h" x="340" y="114" font-size="22" fill="#C9F58C">Claude</text>
   <text class="h" x="320" y="165" font-size="20" fill="#f3f1e6">creá el producto…</text>
   <rect x="320" y="180" width="150" height="40" rx="8" ${SL}/>
   <g transform="translate(300,300)"><rect x="0" y="40" width="200" height="110" rx="10" ${S}/><path ${S} d="M0 40 L100 -4 L200 40"/><text class="h" x="100" y="110" font-size="26" font-weight="700" fill="#FFD36b" text-anchor="middle">PRODUCTO</text></g>
   <g class="h" font-size="22" fill="#b9c4b0"><text x="110" y="150">+ Higgsfield</text><text x="110" y="182">+ ChatGPT</text><text x="110" y="210" font-size="18" fill="#8ea08c">(imágenes)</text></g>
  </g>
- <g transform="translate(110,470) scale(1.05)" class="flo">${AV('type')}</g>
+ ${LG('Claude',309,95,25)}${LG('Higgsfield',76,130,27)}${LG('ChatGPT',76,162,27)}<g transform="translate(110,470) scale(1.05)" class="flo">${AV('type')}</g>
  <g filter="url(#ch)"><rect x="60" y="392" width="110" height="16" rx="5" ${S}/></g>
 </svg>`,
 
@@ -159,20 +166,20 @@ p3:`<svg viewBox="0 0 580 510" class="svgrow" role="img" aria-label="Landing y c
   <text class="h" x="400" y="498" font-size="22" fill="#b9c4b0" text-anchor="middle">creativos → Facebook e Instagram</text>
  </g>
  <g transform="translate(95,460) scale(1.02)" class="flo">${AV('point')}</g>
- <text class="h" x="95" y="150" font-size="24" fill="#FFD36b" text-anchor="middle" transform="rotate(-4 95 150)">vendemos</text>
+ ${LG('Facebook',343,363,34)}${LG('Instagram',443,347,34)}<text class="h" x="95" y="150" font-size="24" fill="#FFD36b" text-anchor="middle" transform="rotate(-4 95 150)">vendemos</text>
  <text class="h" x="95" y="180" font-size="24" fill="#FFD36b" text-anchor="middle" transform="rotate(-4 95 180)">soluciones</text>
 </svg>`,
 
 p4:`<svg viewBox="0 0 580 480" class="svgrow" role="img" aria-label="Meta Ads">
  <g filter="url(#ch)">
   <g transform="translate(300,150)"><path ${SL} d="M-50 -22 L26 -42 L26 42 L-50 22 Z"/><rect x="-66" y="-16" width="20" height="32" rx="4" ${SL}/><path ${S} d="M26 -30 q40 10 0 60"/></g>
-  <circle cx="250" cy="300" r="26" ${S}/><text class="h" x="250" y="310" font-size="26" font-weight="700" fill="#C9F58C" text-anchor="middle">f</text>
-  <rect x="320" y="274" width="52" height="52" rx="14" ${S}/><circle cx="346" cy="300" r="13" ${S}/><circle cx="362" cy="286" r="3" fill="#f3f1e6"/>
+  
+  
   ${[0,1,2,3].map(i=>`<g transform="translate(${430+ (i%2)*60},${270+Math.floor(i/2)*60})"><circle cy="-8" r="9" ${S}/><path ${S} d="M-12 14 q12 -16 24 0"/></g>`).join('')}
   <path ${SL} d="M300 200 q0 40 -40 70 M300 200 q30 40 120 70"/>
   <text class="h" x="300" y="440" font-size="26" font-weight="700" fill="#FFD36b" text-anchor="middle">ventas todos los días</text>
  </g>
- <g transform="translate(95,460) scale(1.02)" class="flo">${AV('point')}</g>
+ ${LG('Facebook',224,274,52)}${LG('Instagram',320,274,52)}${LG('Meta',164,124,52)}<g transform="translate(95,460) scale(1.02)" class="flo">${AV('point')}</g>
 </svg>`,
 
 mapa:`<svg viewBox="40 90 570 400" class="svgrow" role="img" aria-label="El sistema completo">
@@ -229,7 +236,7 @@ function renderText(i){const s=SLIDES[i];slideEl.classList.toggle('wide',!!s.wid
  if(s.lead)t+='<p class="lead">'+s.lead+'</p>';
  if(s.points){t+='<ul class="points">';s.points.forEach(p=>t+='<li>'+p+'</li>');t+='</ul>';}
  if(s.cta)t+='<div class="cta">'+ctaSVG+'<span>Comentá <b>CLASE</b> y te la mando al privado.</span></div>';
- slideEl.innerHTML='<div class="col">'+t+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
+ slideEl.innerHTML='<div class="col">'+conLogos(t)+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
  let n='';s.notes.forEach(p=>{const c=p.indexOf('CLASE')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
  notesBody.innerHTML=n;
  requestAnimationFrame(()=>{slideEl.classList.add('in');const lis=slideEl.querySelectorAll('.points li');lis.forEach((li,k)=>{li.style.animationDelay=(0.3+k*0.1)+'s';li.classList.add('show');});});}
