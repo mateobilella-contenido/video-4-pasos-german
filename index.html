@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4 pasos productos digitales</title>
+<meta name="claude:search" content="Presentación estilo pizarra para que Germán Narváez explique los 4 pasos para vivir de los productos digitales: buscar y modelar productos en la Biblioteca de Anuncios, crear el producto con Claude, armar la landing y los creativos, y publicitar con Meta Ads. Dibujos tipo tiza animados, un avatar profe que acompaña, notas de orador y CTA a la palabra CLASE.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--board:#16231c;--board2:#1d2e25;--chalk:#f3f1e6;--dim:#b9c4b0;--sage:#A9D18E;--lime:#C9F58C;--coral:#FF8072;--gold:#FFD36b;--muted:#8ea08c;--line:rgba(243,241,230,.2);--hand:'Caveat',cursive;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}ul.points li{opacity:1!important;transform:none!important}.draw{stroke-dashoffset:0!important}}
+html,body{height:100%;margin:0}
+body{background:#0e1712;font-family:var(--body);color:var(--chalk);overflow:hidden;color-scheme:dark}
+/* pizarra con marco de madera */
+#board{position:fixed;inset:18px;z-index:0;border-radius:14px;background:
+   radial-gradient(130% 120% at 30% 10%,#21342a 0%,#16231c 55%,#101a15 100%);
+   box-shadow:0 0 0 12px #5a3d24,0 0 0 15px #3f2a18,0 26px 60px rgba(0,0,0,.6),inset 0 0 120px rgba(0,0,0,.4)}
+#dust{position:fixed;inset:18px;z-index:1;pointer-events:none;opacity:.08;border-radius:14px;
+   background:radial-gradient(circle at 20% 80%,#fff,transparent 10%),radial-gradient(circle at 70% 30%,#fff,transparent 8%)}
+.stage{position:fixed;inset:18px;z-index:3;display:flex;align-items:center;padding:clamp(18px,3.4vw,54px);pointer-events:none}
+.slidewrap{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr);gap:clamp(16px,3vw,46px);align-items:center;width:100%;max-width:1560px;margin:0 auto;opacity:0;transform:translateY(16px) scale(.99);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.slidewrap.in{opacity:1;transform:none}
+.kicker{display:inline-block;font-family:var(--hand);font-weight:700;font-size:clamp(20px,2.4vw,30px);color:var(--lime);margin:0 0 6px;transform:rotate(-2deg);text-shadow:0 0 14px rgba(201,245,140,.3)}
+.kicker::after{content:"";display:block;height:3px;width:70%;margin-top:2px;background:repeating-linear-gradient(90deg,var(--lime) 0 14px,transparent 14px 20px);opacity:.7;border-radius:2px}
+h1{font-family:var(--hand);font-weight:700;line-height:.98;margin:0;font-size:clamp(44px,7vw,96px);color:var(--chalk);text-shadow:0 1px 0 rgba(255,255,255,.15),0 0 22px rgba(243,241,230,.12);max-width:16ch}
+.lead{font-size:clamp(16px,1.7vw,22px);line-height:1.5;max-width:40ch;margin:14px 0 0;color:#e7e4d6}
+ul.points{list-style:none;padding:0;margin:20px 0 0;max-width:46ch;display:flex;flex-direction:column;gap:11px}
+ul.points li{position:relative;padding:11px 15px 11px 42px;font-size:clamp(15px,1.5vw,19px);line-height:1.35;color:#eceadf;border:2px dashed rgba(243,241,230,.28);border-radius:14px;opacity:0;transform:translateX(-12px)}
+ul.points li.show{animation:pop .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+ul.points li::before{content:"✓";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:var(--hand);font-weight:700;font-size:22px;color:var(--lime)}
+.cta{margin-top:22px;display:inline-flex;align-items:center;gap:13px;border:3px solid var(--lime);color:var(--chalk);font-family:var(--hand);font-weight:700;font-size:clamp(22px,2.4vw,30px);padding:12px 22px;border-radius:16px;max-width:44ch;line-height:1.1;box-shadow:0 0 26px rgba(201,245,140,.25);animation:ctapulse 2.2s ease-in-out infinite}
+@keyframes ctapulse{50%{box-shadow:0 0 44px rgba(201,245,140,.5);transform:translateY(-2px)}}
+.cta b{color:var(--lime)}
+.art{display:flex;justify-content:center;align-items:center;min-width:0}
+.art svg{width:100%;height:auto;max-height:84vh;overflow:visible}
+svg text{font-family:var(--hand)}
+svg text:not([fill]):not([fill] *){fill:var(--chalk)}
+.flo{animation:flo 4s ease-in-out infinite}@keyframes flo{50%{transform:translateY(-8px)}}
+.flo2{animation:flo 4.6s ease-in-out infinite;animation-delay:-1.5s}
+.flo3{animation:flo 5.2s ease-in-out infinite;animation-delay:-3s}
+.pls{animation:pls 2s ease-in-out infinite}@keyframes pls{50%{transform:scale(1.06)}}
+.rise{animation:rise 3s ease-in-out infinite}@keyframes rise{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-24px);opacity:0}}
+.draw{stroke-dasharray:800;stroke-dashoffset:800;animation:draw 1.1s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.svgrow :is(.flo,.flo2,.flo3,.pls,.rise){transform-box:fill-box;transform-origin:center}
+.bar{position:fixed;left:18px;top:18px;height:4px;background:var(--lime);z-index:6;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 16px var(--lime);border-radius:3px}
+.hud{position:fixed;z-index:7;display:flex;gap:9px;align-items:center}.hud.br{right:30px;bottom:30px}
+.btn{pointer-events:auto;cursor:pointer;background:rgba(30,46,37,.82);border:1px solid var(--line);color:var(--chalk);width:46px;height:46px;border-radius:12px;display:grid;place-items:center;transition:background .2s,border-color .2s,transform .15s}
+.btn:hover{background:rgba(169,209,142,.2);border-color:var(--sage);transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--sage);outline-offset:2px}.btn svg{width:20px;height:20px}
+.dots{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:7;display:flex;gap:9px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(243,241,230,.25);cursor:pointer;border:0;padding:0;transition:transform .25s,background .25s,box-shadow .25s}
+.dot.on{background:var(--lime);transform:scale(1.4);box-shadow:0 0 14px var(--sage)}
+.counter{position:fixed;right:34px;top:30px;z-index:7;font-family:var(--hand);font-weight:700;font-size:24px;color:var(--dim)}.counter b{color:var(--lime)}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(8,13,10,.97);border-top:1px solid var(--line);padding:22px clamp(24px,6vw,90px) 26px;max-height:46vh;overflow:auto;transform:translateY(102%);transition:transform .35s ease}
+#notes.open{transform:none}
+#notes h3{font-family:var(--hand);margin:0 0 8px;font-size:22px;color:var(--lime)}
+#notes p{margin:0 0 12px;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:#d9d6cc;max-width:82ch}
+#notes p.ctaNote{color:var(--lime);font-weight:600}
+.help{position:fixed;left:34px;top:26px;z-index:7;font-size:12px;color:var(--muted);line-height:1.7;pointer-events:none}.help b{color:var(--chalk);font-family:var(--hand);font-size:16px}
+@media (max-width:900px){.slidewrap{grid-template-columns:1fr;gap:14px}.art svg{max-height:38vh}.help{display:none}.counter{top:22px;right:24px}}
+/* casos de exito */
+.testis{display:flex;gap:clamp(8px,1.1vw,18px);align-items:center;justify-content:center;width:100%}
+.testis img{flex:1 1 0;min-width:0;width:0;height:auto;border-radius:14px;border:2px solid rgba(243,241,230,.55);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+/* ESPACIO PARA LA CAMARA DE LOOM (arriba a la izquierda). Subir o bajar --cam si el bloque cambia de tamano */
+:root{--cam:36vh}
+@media (min-width:901px){
+  .stage{inset:0;padding:0 clamp(42px,4vw,70px)}
+  .slidewrap{height:100vh}
+  .slidewrap.wide{grid-template-columns:minmax(0,.74fr) minmax(0,1.5fr)}
+  #slide .col{align-self:start;padding-top:var(--cam)}
+  #slide .kicker{font-size:min(2vw,3.2vh);margin-bottom:.4vh}
+  #slide h1{font-size:min(4.3vw,7.2vh);max-width:none}
+  #slide .lead{font-size:min(1.5vw,2.4vh);line-height:1.4;margin-top:1.4vh}
+  #slide .points{margin-top:1.8vh;gap:1.1vh;max-width:none}
+  #slide .points li{font-size:min(1.35vw,2.2vh);line-height:1.3;padding:1vh 14px 1vh 42px}
+  #slide .cta{margin-top:2vh;padding:1.2vh 20px;font-size:min(2vw,3.3vh)}
+  .art svg{max-height:76vh}
+  #slide h1{text-wrap:balance}
+  .help{display:none}
+}
+</style>
+</head>
+<body>
+<div id="board"></div><div id="dust"></div>
+<svg style="position:absolute;width:0;height:0"><defs><filter id="ch" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs></svg>
+<div class="bar" id="bar"></div>
+<div class="counter"><b id="cnum">1</b>/<span id="ctot">7</span></div>
+<div class="help"><b>←/→</b> cambiar · <b>N</b> notas · <b>F</b> pantalla</div>
+<div class="stage"><div class="slidewrap" id="slide"></div></div>
+<div class="dots" id="dots"></div>
+<div class="hud br">
+  <button class="btn" id="notesBtn" title="Notas (N)" aria-label="Notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10"/></svg></button>
+  <button class="btn" id="fsBtn" title="Pantalla (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="btn" id="prev" title="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="btn" id="next" title="Siguiente (→)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div id="notes"><h3>Notas de orador</h3><div id="notesBody"></div></div>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+const CTA='Comentá la palabra CLASE y te la mando al privado.';
+/* avatar profe (mismo personaje de las otras presentaciones) */
+function AV(pose){const skin='#F2C8A0',shirt='#A9D18E',pants='#2b3444',hair='#3a2f26';
+ const arm=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${shirt}" stroke-width="13" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="7" fill="${skin}"/>`;
+ const L=arm(-17,-88,-30,-54),R=arm(17,-88,30,-54);
+ const arms=pose==='cheer'?arm(-17,-88,-44,-128)+arm(17,-88,44,-128)
+  :pose==='point'?L+arm(17,-88,62,-96)
+  :pose==='type'?arm(-17,-88,-30,-52)+arm(17,-88,30,-52)
+  :L+R;
+ return `<g><rect x="-15" y="-50" width="13" height="50" rx="6" fill="${pants}"/><rect x="2" y="-50" width="13" height="50" rx="6" fill="${pants}"/>
+  <rect x="-23" y="-100" width="46" height="56" rx="16" fill="${shirt}"/>${arms}
+  <circle cx="0" cy="-120" r="23" fill="${skin}"/><path d="M-23 -122 a23 23 0 0 1 46 0 l0 3 q-23 -13 -46 0Z" fill="${hair}"/>
+  <circle cx="-8" cy="-120" r="2.9" fill="#2a2320"/><circle cx="8" cy="-120" r="2.9" fill="#2a2320"/><path d="M-7 -110 q7 6 14 0" stroke="#2a2320" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;}
+const S='stroke="#f3f1e6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const SL='stroke="#C9F58C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+
+const ART={
+intro:`<svg viewBox="0 0 580 480" class="svgrow" role="img" aria-label="4 pasos hacia la libertad">
+ <g filter="url(#ch)">
+  <path class="draw" ${S} d="M40 440 L150 440 L170 350 L280 350 L300 250 L410 250 L430 150 L540 150"/>
+  ${[['1',150,440],['2',280,350],['3',410,250],['4',540,150]].map(n=>`<g transform="translate(${n[1]},${n[2]})"><circle r="22" ${SL}/><text class="h" y="12" font-size="30" font-weight="700" fill="#C9F58C" text-anchor="middle">${n[0]}</text></g>`).join('')}
+  <g transform="translate(540,86)" class="pls"><circle r="30" ${SL}/>${[0,1,2,3,4,5,6,7].map(i=>`<line ${SL} x1="${Math.cos(i*0.785)*34}" y1="${Math.sin(i*0.785)*34}" x2="${Math.cos(i*0.785)*44}" y2="${Math.sin(i*0.785)*44}"/>`).join('')}</g>
+  <text class="h" x="540" y="34" font-size="26" font-weight="700" fill="#FFD36b" text-anchor="middle">LIBERTAD</text>
+ </g>
+ <g transform="translate(70,470) scale(1.05)" class="flo">${AV('point')}</g>
+ <g class="h" font-size="24" fill="#b9c4b0"><text x="120" y="300">financiera</text><text x="250" y="200">geográfica</text><text x="380" y="118">de tiempo</text></g>
+</svg>`,
+
+p1:`<svg viewBox="0 0 580 480" class="svgrow" role="img" aria-label="Buscar y modelar productos">
+ <g filter="url(#ch)">
+  ${[0,1,2].map(i=>`<g transform="translate(${180+i*120},120) rotate(${i*4-4})"><rect x="0" y="0" width="100" height="130" rx="8" ${S}/><line ${S} x1="14" y1="30" x2="86" y2="30"/><rect x="14" y="44" width="72" height="34" rx="4" ${SL}/><line ${S} x1="14" y1="96" x2="70" y2="96"/><line ${S} x1="14" y1="112" x2="56" y2="112"/></g>`).join('')}
+  <g transform="translate(360,300)"><circle r="54" ${SL}/><line ${SL} x1="38" y1="38" x2="92" y2="92"/><text class="h" y="12" font-size="34" font-weight="700" fill="#C9F58C" text-anchor="middle">✦</text></g>
+  <text class="h" x="300" y="430" font-size="28" font-weight="700" fill="#FFD36b" text-anchor="middle">Biblioteca de Anuncios · GRATIS</text>
+ </g>
+ <g transform="translate(90,470) scale(1.02)" class="flo">${AV('point')}</g>
+</svg>`,
+
+p2:`<svg viewBox="0 0 580 480" class="svgrow" role="img" aria-label="Crear el producto con IA">
+ <g filter="url(#ch)">
+  <rect x="300" y="90" width="210" height="150" rx="12" ${S}/><line ${S} x1="300" y1="124" x2="510" y2="124"/><circle cx="320" cy="107" r="5" ${SL}/>
+  <text class="h" x="340" y="114" font-size="22" fill="#C9F58C">Claude</text>
+  <text class="h" x="320" y="165" font-size="20" fill="#f3f1e6">creá el producto…</text>
+  <rect x="320" y="180" width="150" height="40" rx="8" ${SL}/>
+  <g transform="translate(300,300)"><rect x="0" y="40" width="200" height="110" rx="10" ${S}/><path ${S} d="M0 40 L100 -4 L200 40"/><text class="h" x="100" y="110" font-size="26" font-weight="700" fill="#FFD36b" text-anchor="middle">PRODUCTO</text></g>
+  <g class="h" font-size="22" fill="#b9c4b0"><text x="110" y="150">+ Higgsfield</text><text x="110" y="182">+ ChatGPT</text><text x="110" y="210" font-size="18" fill="#8ea08c">(imágenes)</text></g>
+ </g>
+ <g transform="translate(110,470) scale(1.05)" class="flo">${AV('type')}</g>
+ <g filter="url(#ch)"><rect x="60" y="392" width="110" height="16" rx="5" ${S}/></g>
+</svg>`,
+
+p3:`<svg viewBox="0 0 580 510" class="svgrow" role="img" aria-label="Landing y creativos">
+ <g filter="url(#ch)">
+  <rect x="250" y="70" width="240" height="180" rx="12" ${S}/><line ${S} x1="250" y1="102" x2="490" y2="102"/>
+  <text class="h" x="370" y="94" font-size="20" fill="#C9F58C" text-anchor="middle">tu landing · 24/7</text>
+  <line ${S} x1="272" y1="130" x2="430" y2="130"/><line ${S} x1="272" y1="152" x2="400" y2="152"/>
+  <rect x="272" y="178" width="130" height="40" rx="10" ${SL}/><text class="h" x="337" y="206" font-size="20" fill="#C9F58C" text-anchor="middle">COMPRAR</text>
+  <g transform="translate(320,300)"><rect x="0" y="0" width="80" height="150" rx="14" ${S}/><circle cx="40" cy="26" r="7" ${S}/><rect x="16" y="50" width="48" height="60" rx="6" ${SL}/></g>
+  <g transform="translate(420,310)"><rect x="0" y="0" width="80" height="150" rx="14" ${S}/><rect x="16" y="24" width="48" height="60" rx="6" ${SL}/><circle cx="40" cy="122" r="8" ${S}/></g>
+  <text class="h" x="400" y="498" font-size="22" fill="#b9c4b0" text-anchor="middle">creativos → Facebook e Instagram</text>
+ </g>
+ <g transform="translate(95,460) scale(1.02)" class="flo">${AV('point')}</g>
+ <text class="h" x="95" y="150" font-size="24" fill="#FFD36b" text-anchor="middle" transform="rotate(-4 95 150)">vendemos</text>
+ <text class="h" x="95" y="180" font-size="24" fill="#FFD36b" text-anchor="middle" transform="rotate(-4 95 180)">soluciones</text>
+</svg>`,
+
+p4:`<svg viewBox="0 0 580 480" class="svgrow" role="img" aria-label="Meta Ads">
+ <g filter="url(#ch)">
+  <g transform="translate(300,150)"><path ${SL} d="M-50 -22 L26 -42 L26 42 L-50 22 Z"/><rect x="-66" y="-16" width="20" height="32" rx="4" ${SL}/><path ${S} d="M26 -30 q40 10 0 60"/></g>
+  <circle cx="250" cy="300" r="26" ${S}/><text class="h" x="250" y="310" font-size="26" font-weight="700" fill="#C9F58C" text-anchor="middle">f</text>
+  <rect x="320" y="274" width="52" height="52" rx="14" ${S}/><circle cx="346" cy="300" r="13" ${S}/><circle cx="362" cy="286" r="3" fill="#f3f1e6"/>
+  ${[0,1,2,3].map(i=>`<g transform="translate(${430+ (i%2)*60},${270+Math.floor(i/2)*60})"><circle cy="-8" r="9" ${S}/><path ${S} d="M-12 14 q12 -16 24 0"/></g>`).join('')}
+  <path ${SL} d="M300 200 q0 40 -40 70 M300 200 q30 40 120 70"/>
+  <text class="h" x="300" y="440" font-size="26" font-weight="700" fill="#FFD36b" text-anchor="middle">ventas todos los días</text>
+ </g>
+ <g transform="translate(95,460) scale(1.02)" class="flo">${AV('point')}</g>
+</svg>`,
+
+mapa:`<svg viewBox="40 90 570 400" class="svgrow" role="img" aria-label="El sistema completo">
+ <g filter="url(#ch)">
+  ${[['1 Buscar',60],['2 Crear',200],['3 Landing',340],['4 Ads',480]].map((b,i)=>`<g transform="translate(${b[1]},150)"><rect x="0" y="0" width="110" height="80" rx="10" ${i===3?SL:S}/><text class="h" x="55" y="48" font-size="22" font-weight="700" fill="${i===3?'#C9F58C':'#f3f1e6'}" text-anchor="middle">${b[0]}</text></g>${i<3?`<path ${S} d="M${b[1]+114} 190 h26"/><path ${S} d="M${b[1]+134} 184 l8 6 l-8 6"/>`:''}`).join('')}
+  <path ${SL} d="M590 190"/><text class="h" x="325" y="296" font-size="34" font-weight="700" fill="#FFD36b" text-anchor="middle">= ventas constantes</text>
+ </g>
+ <g transform="translate(325,480) scale(1.0)" class="flo">${AV('cheer')}</g>
+</svg>`,
+
+casos:`<div class="testis">
+ <img src="img/testimonio-1.jpg" alt="Mensaje de WhatsApp a Germán: cerró el mes con US$ 7.775,02 de facturación en 30 días">
+ <img src="img/testimonio-2.jpg" alt="Mensaje de WhatsApp de Priscila: US$ 508,20 de facturación en el día">
+ <img src="img/testimonio-3.jpg" alt="Mensaje de WhatsApp de Rodri: US$ 451,08 de facturación el día anterior">
+</div>`,
+
+cierre:`<svg viewBox="0 0 580 440" class="svgrow" role="img" aria-label="Comentá CLASE">
+ <g filter="url(#ch)">
+  <rect x="150" y="80" width="300" height="130" rx="18" ${SL}/><text class="h" x="300" y="150" font-size="40" font-weight="700" fill="#C9F58C" text-anchor="middle">comentá</text><text class="h" x="300" y="195" font-size="48" font-weight="700" fill="#f3f1e6" text-anchor="middle">"CLASE"</text>
+  <path ${S} d="M240 210 l-16 30 l40 -14"/>
+  <text class="h" x="300" y="300" font-size="24" fill="#b9c4b0" text-anchor="middle">y te la mando al privado</text>
+ </g>
+ <g transform="translate(110,430) scale(1.1)" class="flo">${AV('point')}</g>
+</svg>`
+};
+
+const SLIDES=[
+ {scene:'intro',kicker:'Empezamos',title:'4 pasos para vivir de los productos digitales',lead:'Los mismos que seguí yo para dejar la relación de dependencia y tener libertad: financiera, geográfica y de tiempo.',
+  notes:['Te voy a dar los 4 pasos que necesitás para vivir de los productos digitales. Son los mismos que seguí yo para dejar de trabajar en relación de dependencia y armar un negocio que me da libertad: financiera, geográfica y de tiempo.']},
+ {scene:'p1',kicker:'Paso 1',title:'Obsesionate con la búsqueda de productos',points:['La forma más fácil de tener resultados: modelar lo que ya se vende.','Lo mejorás y lo vendés en otros mercados.','Lo buscás en la Biblioteca de Anuncios de Meta. Gratis.'],
+  notes:['Lo primero es obsesionarte con la búsqueda de productos. Es la forma más fácil de empezar a tener resultados: modelás productos que ya se venden, los mejorás y los vendés en otros mercados.','¿Dónde los buscás? En la Biblioteca de Anuncios de Meta, que es totalmente gratis. Una vez que encontrás el producto digital que vas a modelar, pasamos al paso 2.']},
+ {scene:'p2',kicker:'Paso 2',title:'Creá el producto con IA',points:['Lo armás con Claude: súper sencillo.','¿Querés otro nivel? Sumá Higgsfield o ChatGPT para las imágenes.'],
+  notes:['El segundo paso es la creación del producto. Esto lo hacés con Claude, es súper sencillo. Podés arrancar solo con Claude, y si querés darle un mejor nivel, le sumás Higgsfield o ChatGPT, que hacen imágenes espectaculares.']},
+ {scene:'p3',kicker:'Paso 3',title:'La landing y los creativos',points:['La landing es tu vendedor 24/7: presenta y rebate objeciones.','Acordate: no vendemos productos, vendemos soluciones.','Los creativos son las piezas que circulan en Facebook e Instagram.'],
+  notes:['Tercer paso: la landing. Es tu vendedor 24/7, donde alojás la presentación de tu producto y rebatís todas las objeciones del cliente para que decida que lo necesita. Porque acordate: no vendemos productos, vendemos soluciones.','Y después hacés los creativos: las piezas publicitarias que van a circular por Facebook e Instagram. La persona se topa con tu anuncio, se identifica, y te termina comprando.']},
+ {scene:'p4',kicker:'Paso 4',title:'Meta Ads',points:['La herramienta para publicitar en Facebook e Instagram.','Ponés a correr los creativos para llegar a tu cliente ideal.','Ventas todos los días, de forma constante.'],
+  notes:['Cuarto punto: Meta Ads. Es la herramienta para publicitar tanto en Facebook como en Instagram. Vas a poner a correr tus creativos en las distintas redes para llegar a tu cliente ideal, y de esa manera tener muchísimas ventas todos los días, de forma constante.']},
+ {scene:'mapa',kicker:'El sistema',title:'Los 4 pasos, juntos',lead:'Buscar → crear → landing y creativos → Meta Ads. Eso es un negocio que vende constante.',
+  notes:['Repasemos el sistema completo: buscás y modelás un producto, lo creás con IA, armás la landing y los creativos, y lo ponés a correr con Meta Ads. Cada paso alimenta al siguiente, y el resultado son ventas constantes.']},
+ {scene:'casos',wide:true,kicker:'Resultados reales',title:'Casos de éxito',points:['US$ 7.775 facturados en 30 días con su tienda principal.','US$ 508 en un día, y ya probando en otros países.','Entre $300 y $500 por día, aproximadamente.'],
+  notes:['Esto no lo digo solo yo: mirá los mensajes que me mandan. Una tienda que cerró el mes con 7.775 dólares facturados, y la segunda, que arrancó hace 10 días, ya va en 2.300.','Priscila hizo 500 dólares en el día y ya está probando en otros países. Rodri viene entre 300 y 500 por día y ahora sube presupuesto.','Aclaración honesta: esto es facturación, no ganancia, y cada caso es distinto. Pero el sistema es el mismo que te acabo de mostrar.']},
+ {scene:'cierre',kicker:'Próximo paso',cta:true,title:'¿Querés la clase completa?',points:['Te explico los 4 pasos en detalle, para escalar tu negocio.'],
+  notes:['Si querés una clase mucho más detallada donde te explico todo esto paso a paso para escalar tu negocio de productos digitales, comentá la palabra CLASE y te la mando al privado.']}
+];
+
+const slideEl=document.getElementById('slide'),notesBody=document.getElementById('notesBody'),dotsEl=document.getElementById('dots'),bar=document.getElementById('bar');
+document.getElementById('ctot').textContent=SLIDES.length;
+SLIDES.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Ir a '+(i+1));b.onclick=()=>go(i);dotsEl.appendChild(b);});
+const ctaSVG='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v12H5.2L4 18.5z"/><path d="M8 10h8M8 13h5"/></svg>';
+/* la posicion (atributo transform) va en un <g> externo para que la animacion CSS no la pise */
+function fixAnim(){slideEl.querySelectorAll('.svgrow :is(.flo,.flo2,.flo3,.pls,.rise)[transform]').forEach(el=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform',el.getAttribute('transform'));el.removeAttribute('transform');el.replaceWith(g);g.appendChild(el);});}
+function renderText(i){const s=SLIDES[i];slideEl.classList.toggle('wide',!!s.wide);let t='<p class="kicker">'+s.kicker+'</p><h1>'+s.title+'</h1>';
+ if(s.lead)t+='<p class="lead">'+s.lead+'</p>';
+ if(s.points){t+='<ul class="points">';s.points.forEach(p=>t+='<li>'+p+'</li>');t+='</ul>';}
+ if(s.cta)t+='<div class="cta">'+ctaSVG+'<span>Comentá <b>CLASE</b> y te la mando al privado.</span></div>';
+ slideEl.innerHTML='<div class="col">'+t+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
+ let n='';s.notes.forEach(p=>{const c=p.indexOf('CLASE')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
+ notesBody.innerHTML=n;
+ requestAnimationFrame(()=>{slideEl.classList.add('in');const lis=slideEl.querySelectorAll('.points li');lis.forEach((li,k)=>{li.style.animationDelay=(0.3+k*0.1)+'s';li.classList.add('show');});});}
+let cur=0;
+function go(i){if(i<0||i>=SLIDES.length||i===cur)return;slideEl.classList.remove('in');cur=i;setTimeout(()=>renderText(cur),240);
+ bar.style.width=(cur/(SLIDES.length-1)*100)+'%';document.getElementById('cnum').textContent=cur+1;[...dotsEl.children].forEach((d,k)=>d.classList.toggle('on',k===cur));}
+const nextS=()=>go(cur+1),prevS=()=>go(cur-1);
+document.getElementById('next').onclick=nextS;document.getElementById('prev').onclick=prevS;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextS();}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevS();}else if(k==='n')toggleNotes();else if(k==='f')toggleFS();});
+addEventListener('click',e=>{if(e.target.closest('.btn,.dot,#notes,.cta,a'))return;if(e.clientX>innerWidth*0.66)nextS();else if(e.clientX<innerWidth*0.16)prevS();});
+const notesPane=document.getElementById('notes');function toggleNotes(){notesPane.classList.toggle('open');}
+document.getElementById('notesBtn').onclick=toggleNotes;
+function toggleFS(){const el=document.documentElement;try{if(!document.fullscreenElement)el.requestFullscreen&&el.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();}catch(_){}}
+document.getElementById('fsBtn').onclick=toggleFS;
+renderText(0);bar.style.width='0%';dotsEl.children[0].classList.add('on');
+</script>
+</body>
+</html>
